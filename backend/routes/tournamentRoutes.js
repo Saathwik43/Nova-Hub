@@ -387,17 +387,17 @@ router.post('/create', authenticateToken, async (req, res) => {
     // MONGOOSE DB FLOW
     const newTournament = new Tournament({
       title,
-      category,
+      category: category || 'esports',
       gameName,
-      rules,
-      venueType,
-      venueDetails,
-      format,
-      maxTeams: parseInt(maxTeams),
-      teamSize: parseInt(teamSize),
-      prizePool: parseFloat(prizePool),
-      entryFee: parseFloat(entryFee),
-      prizeDistribution,
+      rules: rules || 'Standard tournament rules apply.',
+      venueType: venueType || 'online',
+      venueDetails: venueDetails || {},
+      format: format || 'single-elimination',
+      maxTeams: parseInt(maxTeams) || 8,
+      teamSize: parseInt(teamSize) || 5,
+      prizePool: parseFloat(prizePool) || 0,
+      entryFee: parseFloat(entryFee) || 0,
+      prizeDistribution: prizeDistribution || { firstPlace: 60, secondPlace: 30, thirdPlace: 10 },
       hostId: req.user.id
     });
 

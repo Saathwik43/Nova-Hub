@@ -14,12 +14,17 @@ export const HostDashboard = ({ apiBaseUrl, socket, user }) => {
   // Form states for creating tournament
   const [formData, setFormData] = useState({
     title: '',
+    category: 'esports',
     gameName: 'Valorant',
     rules: '',
-    format: 'Single Elimination',
+    venueType: 'online',
+    venueDetails: { serverRegion: 'Asia South', lobbyCode: 'LBY-DEFAULT' },
+    format: 'single-elimination',
     maxTeams: 8,
+    teamSize: 5,
     prizePool: 5000,
     entryFee: 100,
+    prizeDistribution: { firstPlace: 60, secondPlace: 30, thirdPlace: 10 },
     startDate: '',
     startTime: ''
   });
