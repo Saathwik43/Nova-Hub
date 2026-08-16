@@ -71,6 +71,12 @@ const Chatbot = ({ apiBaseUrl }) => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isTyping]);
 
+  useEffect(() => {
+    const handleOpen = () => setIsOpen(true);
+    window.addEventListener('open-chatbot', handleOpen);
+    return () => window.removeEventListener('open-chatbot', handleOpen);
+  }, []);
+
   const callGeminiDirect = async (userMessage) => {
     if (!GEMINI_API_KEY) return null;
 

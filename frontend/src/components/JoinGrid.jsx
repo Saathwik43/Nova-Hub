@@ -43,9 +43,15 @@ export const JoinGrid = ({ setCurrentPage }) => {
             
             <button
               type="button"
-              className="w-full mt-10 bg-white hover:bg-yellow-100 border-[3px] border-[#1a1a1a] py-4 rounded-xl font-black uppercase tracking-widest text-sm shadow-[6px_6px_0px_0px_rgba(26,26,26,1)] hover:shadow-[2px_2px_0px_0px_rgba(26,26,26,1)] hover:translate-x-[4px] hover:translate-y-[4px] transition-all interactive-target"
+              onClick={() => {
+                const passToken = `LAN-PASS-${selectedEvent.title.substring(0, 3).toUpperCase()}-${Math.random().toString(36).substring(2, 7).toUpperCase()}`;
+                alert(`✅ Roster Submitted Successfully!\n\nYour LAN Pass Token: ${passToken}\n\nPresent this token at the stadium entrance desk.`);
+                setSelectedEvent(null);
+                if (typeof setCurrentPage === 'function') setCurrentPage('dashboard');
+              }}
+              className="w-full mt-10 bg-white hover:bg-yellow-100 border-[3px] border-[#1a1a1a] py-4 rounded-xl font-black uppercase tracking-widest text-sm shadow-[6px_6px_0px_0px_rgba(26,26,26,1)] hover:shadow-[2px_2px_0px_0px_rgba(26,26,26,1)] hover:translate-x-[4px] hover:translate-y-[4px] transition-all interactive-target cursor-pointer"
             >
-              Confirm Roster & Get Pass
+              Confirm Roster &amp; Get Pass
             </button>
           </form>
         </div>
@@ -56,8 +62,8 @@ export const JoinGrid = ({ setCurrentPage }) => {
   return (
     <div className="w-full max-w-6xl mx-auto flex flex-col items-start relative z-10 font-mono">
       <button 
-        onClick={() => setCurrentPage('buttonsPage')}
-        className="mb-8 bg-white border-[3px] border-[#1a1a1a] px-4 py-2 font-bold uppercase text-xs shadow-[4px_4px_0px_rgba(26,26,26,1)] hover:shadow-[1px_1px_0px_rgba(26,26,26,1)] hover:translate-x-1 hover:translate-y-1 transition-all interactive-target"
+        onClick={() => typeof setCurrentPage === 'function' ? setCurrentPage('dashboard') : null}
+        className="mb-8 bg-white border-[3px] border-[#1a1a1a] px-4 py-2 font-bold uppercase text-xs shadow-[4px_4px_0px_rgba(26,26,26,1)] hover:shadow-[1px_1px_0px_rgba(26,26,26,1)] hover:translate-x-1 hover:translate-y-1 transition-all interactive-target cursor-pointer"
       >
         &lt;- Go Back
       </button>

@@ -1375,7 +1375,11 @@ export const PremiumShowdown = ({ user }) => {
 
       {/* Floating AI Chat Assistant Button */}
       <div className="fixed bottom-6 right-6 z-40">
-        <button className="relative flex items-center justify-center w-12 h-12 rounded-full bg-slate-900 border-2 border-cyan-500/50 hover:border-cyan-400 text-cyan-400 hover:text-white transition-all shadow-[0_0_15px_rgba(0,240,255,0.25)] cursor-pointer group">
+        <button 
+          onClick={() => window.dispatchEvent(new CustomEvent('open-chatbot'))}
+          className="relative flex items-center justify-center w-12 h-12 rounded-full bg-slate-900 border-2 border-cyan-500/50 hover:border-cyan-400 text-cyan-400 hover:text-white transition-all shadow-[0_0_15px_rgba(0,240,255,0.25)] cursor-pointer group"
+          title="Open Gemini AI Assistant"
+        >
           <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5 stroke-[2] fill-none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
           </svg>

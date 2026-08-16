@@ -1075,8 +1075,8 @@ export const JoinEventPage = ({ setCurrentPage, apiBaseUrl, user }) => {
       </div>
 
       <button 
-        onClick={() => setCurrentPage('buttonsPage')}
-        className="mb-8 bg-white border-[3px] border-[#1a1a1a] px-4 py-2 font-bold uppercase text-xs shadow-[4px_4px_0px_rgba(26,26,26,1)] hover:shadow-[1px_1px_0px_rgba(26,26,26,1)] hover:translate-x-1 hover:translate-y-1 transition-all interactive-target"
+        onClick={() => typeof setCurrentPage === 'function' ? setCurrentPage('dashboard') : window.location.href = '/'}
+        className="mb-8 bg-white border-[3px] border-[#1a1a1a] px-4 py-2 font-bold uppercase text-xs shadow-[4px_4px_0px_rgba(26,26,26,1)] hover:shadow-[1px_1px_0px_rgba(26,26,26,1)] hover:translate-x-1 hover:translate-y-1 transition-all interactive-target cursor-pointer"
       >
         &lt;- Go Back
       </button>

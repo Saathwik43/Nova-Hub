@@ -101,6 +101,14 @@ const HimalayaSnow = () => {
 ────────────────────────────────────────── */
 const Footer = () => {
   const navigate = useNavigate();
+  const [activeModal, setActiveModal] = useState(null);
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  const copyToClipboard = (text) => {
+    navigator.clipboard.writeText(text);
+    setCopiedLink(true);
+    setTimeout(() => setCopiedLink(false), 2000);
+  };
 
   return (
     <footer className="pt-24 pb-0 bg-white dark:bg-[#07090d] relative z-10 border-t-[3px] border-[#1a1a1a] dark:border-white/10 font-mono select-none transition-colors duration-300">
@@ -150,24 +158,107 @@ const Footer = () => {
         <div className="w-full xl:w-[25%] flex flex-col justify-between py-4">
           <div className="flex flex-row justify-between font-mono text-sm font-bold text-[#1a1a1a] dark:text-gray-300 transition-colors">
             <div className="space-y-4">
-              <a href="#" className="block hover:underline decoration-2 decoration-yellow-400 interactive-target">Leagues</a>
-              <a href="#" className="block hover:underline decoration-2 decoration-yellow-400 interactive-target">Arenas</a>
+              <button onClick={() => navigate('/dashboard')} className="block text-left hover:underline decoration-2 decoration-yellow-400 interactive-target cursor-pointer">Leagues</button>
+              <button onClick={() => navigate('/radar')} className="block text-left hover:underline decoration-2 decoration-yellow-400 interactive-target cursor-pointer">Arenas</button>
             </div>
             <div className="space-y-4 text-right xl:text-left">
-              <a href="#" className="block hover:underline decoration-2 decoration-yellow-400 interactive-target">Discord</a>
-              <a href="#" className="block hover:underline decoration-2 decoration-yellow-400 interactive-target">Instagram</a>
-              <a href="#" className="block hover:underline decoration-2 decoration-yellow-400 interactive-target">X (Twitter)</a>
+              <button onClick={() => setActiveModal('discord')} className="block text-right xl:text-left hover:underline decoration-2 decoration-yellow-400 interactive-target cursor-pointer">Discord</button>
+              <button onClick={() => setActiveModal('instagram')} className="block text-right xl:text-left hover:underline decoration-2 decoration-yellow-400 interactive-target cursor-pointer">Instagram</button>
+              <button onClick={() => setActiveModal('twitter')} className="block text-right xl:text-left hover:underline decoration-2 decoration-yellow-400 interactive-target cursor-pointer">X (Twitter)</button>
               <a href="/#contact" onClick={e => { e.preventDefault(); document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' }); }} className="block hover:underline decoration-2 decoration-yellow-400 interactive-target cursor-pointer">Help Desk</a>
-              <a href="#" className="block hover:underline decoration-2 decoration-yellow-400 interactive-target">Terms</a>
+              <button onClick={() => setActiveModal('terms')} className="block text-right xl:text-left hover:underline decoration-2 decoration-yellow-400 interactive-target cursor-pointer">Terms</button>
             </div>
           </div>
 
           <div className="mt-16 xl:mt-auto text-[10px] font-mono font-bold text-[#1a1a1a]/50 dark:text-gray-500 text-center xl:text-left border-t border-[#1a1a1a]/10 dark:border-white/10 pt-4 xl:border-0 xl:pt-0 transition-colors">
-            @2026 Nova Hub Studio | Terms &amp; Conditions
+            <button onClick={() => setActiveModal('terms')} className="hover:underline cursor-pointer">@2026 Nova Hub Studio | Terms &amp; Conditions</button>
           </div>
         </div>
 
       </div>
+
+      {/* Interactive Modals Portal */}
+      {activeModal && (
+        <div className="fixed inset-0 z-[99999] bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onClick={() => setActiveModal(null)}>
+          <div className="bg-white dark:bg-[#0c0f17] border-[3px] border-[#1a1a1a] dark:border-white/20 p-6 md:p-8 rounded-3xl max-w-lg w-full shadow-[8px_8px_0px_rgba(26,26,26,1)] dark:shadow-[8px_8px_0px_rgba(255,255,255,0.15)] text-[#1a1a1a] dark:text-white font-mono relative overflow-hidden" onClick={e => e.stopPropagation()}>
+            <button 
+              onClick={() => setActiveModal(null)}
+              className="absolute top-4 right-4 bg-yellow-200 hover:bg-yellow-300 border-2 border-black px-2 py-0.5 text-xs font-black uppercase shadow-[2px_2px_0px_rgba(0,0,0,1)] cursor-pointer"
+            >
+              ✕ CLOSE
+            </button>
+
+            {activeModal === 'terms' && (
+              <div className="space-y-4">
+                <div className="border-b-[3px] border-[#1a1a1a] dark:border-white/20 pb-3">
+                  <span className="text-[10px] font-black uppercase tracking-widest bg-yellow-200 text-black px-2 py-0.5 border border-black inline-block">LEGAL SPECIFICATION</span>
+                  <h3 className="text-2xl font-black uppercase mt-2">Terms &amp; Community Rules</h3>
+                </div>
+                <div className="max-h-72 overflow-y-auto space-y-3 text-xs leading-relaxed pr-2 font-mono opacity-90">
+                  <p><strong>1. Tournament Entry &amp; Stakes:</strong> All entry fees deposited for online or offline tournament slots are held securely in platform escrow until official bracket completion.</p>
+                  <p><strong>2. Fair Play Policy:</strong> Unsportsmanlike conduct, game software modification, account sharing, or unauthorized substitute players will result in instant DQ and roster blacklisting.</p>
+                  <p><strong>3. Venue Check-Ins:</strong> Players attending offline arena events must present their generated LAN Pass Token at stadium entrance desks 15 minutes prior to match schedule.</p>
+                  <p><strong>4. Refunds &amp; Cancellations:</strong> Full refunds are automatically credited to player wallet balances if a tournament is cancelled by host organizers prior to match start.</p>
+                </div>
+                <button onClick={() => setActiveModal(null)} className="w-full mt-4 bg-yellow-200 hover:bg-yellow-300 text-black font-black uppercase text-xs py-3 border-[3px] border-black shadow-[4px_4px_0px_rgba(0,0,0,1)] cursor-pointer">
+                  I Accept Terms &amp; Conditions
+                </button>
+              </div>
+            )}
+
+            {activeModal === 'discord' && (
+              <div className="space-y-5 text-center">
+                <div className="text-5xl">💬</div>
+                <h3 className="text-2xl font-black uppercase text-purple-600 dark:text-purple-400">Join Nova Hub Discord</h3>
+                <p className="text-xs opacity-80 leading-relaxed font-mono">Connect with 15,000+ local gamers, host custom scrims, find teammates, and get live match referee assistance 24/7!</p>
+                <div className="bg-slate-100 dark:bg-white/5 border-2 border-black/20 p-3 rounded-xl flex items-center justify-between text-xs font-mono font-bold">
+                  <span className="truncate">discord.gg/novahub</span>
+                  <button onClick={() => copyToClipboard('https://discord.gg/novahub')} className="bg-yellow-200 hover:bg-yellow-300 text-black border border-black px-3 py-1 text-[10px] uppercase font-black cursor-pointer ml-2">
+                    {copiedLink ? 'Copied ✓' : 'Copy'}
+                  </button>
+                </div>
+                <a href="https://discord.com" target="_blank" rel="noopener noreferrer" className="block w-full bg-purple-600 hover:bg-purple-700 text-white font-black uppercase text-xs py-3 border-[3px] border-black shadow-[4px_4px_0px_rgba(0,0,0,1)] cursor-pointer text-center">
+                  Launch Discord App →
+                </a>
+              </div>
+            )}
+
+            {activeModal === 'instagram' && (
+              <div className="space-y-5 text-center">
+                <div className="text-5xl">📸</div>
+                <h3 className="text-2xl font-black uppercase text-pink-600 dark:text-pink-400">Instagram Community</h3>
+                <p className="text-xs opacity-80 leading-relaxed font-mono">Watch highlight reels, match day photos, LAN trophy ceremonies, and winner announcements daily!</p>
+                <div className="bg-slate-100 dark:bg-white/5 border-2 border-black/20 p-3 rounded-xl flex items-center justify-between text-xs font-mono font-bold">
+                  <span className="truncate">instagram.com/novahub_esports</span>
+                  <button onClick={() => copyToClipboard('https://instagram.com/novahub_esports')} className="bg-yellow-200 hover:bg-yellow-300 text-black border border-black px-3 py-1 text-[10px] uppercase font-black cursor-pointer ml-2">
+                    {copiedLink ? 'Copied ✓' : 'Copy'}
+                  </button>
+                </div>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="block w-full bg-pink-600 hover:bg-pink-700 text-white font-black uppercase text-xs py-3 border-[3px] border-black shadow-[4px_4px_0px_rgba(0,0,0,1)] cursor-pointer text-center">
+                  Visit Instagram Page →
+                </a>
+              </div>
+            )}
+
+            {activeModal === 'twitter' && (
+              <div className="space-y-5 text-center">
+                <div className="text-5xl">🐦</div>
+                <h3 className="text-2xl font-black uppercase text-cyan-600 dark:text-cyan-400">X (Twitter) Feed</h3>
+                <p className="text-xs opacity-80 leading-relaxed font-mono">Follow live bracket score updates, regional tournament drops, esports transfer news, and system updates.</p>
+                <div className="bg-slate-100 dark:bg-white/5 border-2 border-black/20 p-3 rounded-xl flex items-center justify-between text-xs font-mono font-bold">
+                  <span className="truncate">x.com/novahub_arena</span>
+                  <button onClick={() => copyToClipboard('https://x.com/novahub_arena')} className="bg-yellow-200 hover:bg-yellow-300 text-black border border-black px-3 py-1 text-[10px] uppercase font-black cursor-pointer ml-2">
+                    {copiedLink ? 'Copied ✓' : 'Copy'}
+                  </button>
+                </div>
+                <a href="https://x.com" target="_blank" rel="noopener noreferrer" className="block w-full bg-cyan-500 hover:bg-cyan-600 text-black font-black uppercase text-xs py-3 border-[3px] border-black shadow-[4px_4px_0px_rgba(0,0,0,1)] cursor-pointer text-center">
+                  Follow on X →
+                </a>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* ════════════════════════════════════════════
           Giant Himalayan Wordmark Section

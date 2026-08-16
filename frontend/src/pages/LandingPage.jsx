@@ -209,6 +209,7 @@ export const LandingPage = ({ onOpenAuth, user }) => {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSection, setActiveSection] = useState('WELCOME');
   const [openFaq, setOpenFaq] = useState({});
+  const [activeServiceModal, setActiveServiceModal] = useState(null);
 
   const toggleFaq = (id) => setOpenFaq(prev => ({ ...prev, [id]: !prev[id] }));
 
@@ -1042,7 +1043,10 @@ export const LandingPage = ({ onOpenAuth, user }) => {
               <p className="text-[10px] font-mono max-w-sm leading-relaxed text-white/70 mb-6 font-semibold">
                 Nova Hub operates across Weekend Leagues, International Qualifiers, and Corporate Cups, with a focus on mid-market physical arenas. We provide local managers with decisive bracket generation and technical depth where it matters most.
               </p>
-              <button className="bg-[#e86c3f] text-white px-5 py-2.5 rounded-full font-bold font-mono text-[10px] w-max hover:bg-[#d45b30] transition-colors shadow-lg">
+              <button 
+                onClick={() => navigate(user ? '/dashboard' : '/?auth=true')}
+                className="bg-[#e86c3f] text-white px-5 py-2.5 rounded-full font-bold font-mono text-[10px] w-max hover:bg-[#d45b30] transition-colors shadow-lg cursor-pointer"
+              >
                 Discover our platform
               </button>
             </div>
@@ -1459,7 +1463,22 @@ export const LandingPage = ({ onOpenAuth, user }) => {
                   <p className="text-xs md:text-sm font-mono leading-relaxed text-[#1a1a1a]/70 max-w-lg">
                     We handle the complete lifecycle: bracket generation, round robins, automated score sheets, and real-time standing updates. We'll help you build an event that's visually polished, matches fair play guidelines, and feels authentic to your players.
                   </p>
-                  <button className="bg-[#1a1a1a] text-white font-mono font-bold uppercase tracking-wider text-xs pl-5 pr-2 py-2 border-[3px] border-[#1a1a1a] rounded-lg shadow-[4px_4px_0px_rgba(0,0,0,0.15)] flex items-center justify-between gap-4 group">
+                  <button 
+                    onClick={() => setActiveServiceModal({
+                      title: 'League Operations Engine',
+                      subtitle: 'Automated Bracket Generation & Score sheets',
+                      badge: 'SERVICE 01',
+                      details: [
+                        'Double & single elimination brackets generated automatically',
+                        'Real-time Socket.io live match score updates & feed sync',
+                        'Roster locking & referee conflict resolution management',
+                        'Automatic league leaderboards & season points calculation'
+                      ],
+                      actionText: 'Launch Host Console',
+                      actionTarget: '/dashboard?tab=host'
+                    })}
+                    className="bg-[#1a1a1a] text-white font-mono font-bold uppercase tracking-wider text-xs pl-5 pr-2 py-2 border-[3px] border-[#1a1a1a] rounded-lg shadow-[4px_4px_0px_rgba(0,0,0,0.15)] flex items-center justify-between gap-4 group cursor-pointer hover:bg-black transition-colors"
+                  >
                     <span>Discover our approach</span>
                     <span className="bg-[#d1fa50] text-[#1a1a1a] w-8 h-8 rounded flex items-center justify-center font-black text-sm group-hover:translate-x-1 transition-transform">→</span>
                   </button>
@@ -1504,7 +1523,22 @@ export const LandingPage = ({ onOpenAuth, user }) => {
                   <p className="text-xs md:text-sm font-mono leading-relaxed text-[#1a1a1a]/70 max-w-lg">
                     Venue booking modules sync directly with match timings. Host dashboards manage slots, coordinate referee updates, and issue security check-in passes automatically, preventing scheduling conflicts.
                   </p>
-                  <button className="bg-[#1a1a1a] text-white font-mono font-bold uppercase tracking-wider text-xs pl-5 pr-2 py-2 border-[3px] border-[#1a1a1a] rounded-lg shadow-[4px_4px_0px_rgba(0,0,0,0.15)] flex items-center justify-between gap-4 group">
+                  <button 
+                    onClick={() => setActiveServiceModal({
+                      title: 'Real-time Venue Sync & Radar',
+                      subtitle: 'Ground Coordinates & Referee Passes',
+                      badge: 'SERVICE 02',
+                      details: [
+                        'GPS Haversine distance calculator for 50km radius matches',
+                        'Slot booking synchronized with physical stadium availability',
+                        'Referee check-in passes & digital security QR tokens',
+                        'Weather alerts & turf floodlight status updates'
+                      ],
+                      actionText: 'Explore Match Radar',
+                      actionTarget: '/radar'
+                    })}
+                    className="bg-[#1a1a1a] text-white font-mono font-bold uppercase tracking-wider text-xs pl-5 pr-2 py-2 border-[3px] border-[#1a1a1a] rounded-lg shadow-[4px_4px_0px_rgba(0,0,0,0.15)] flex items-center justify-between gap-4 group cursor-pointer hover:bg-black transition-colors"
+                  >
                     <span>Discover our approach</span>
                     <span className="bg-[#d1fa50] text-[#1a1a1a] w-8 h-8 rounded flex items-center justify-center font-black text-sm group-hover:translate-x-1 transition-transform">→</span>
                   </button>
@@ -1549,7 +1583,13 @@ export const LandingPage = ({ onOpenAuth, user }) => {
                   <p className="text-xs md:text-sm font-mono leading-relaxed text-white/75 max-w-lg">
                     If your local turf games lack standard coverage, our media teams step in. We configure high-fidelity streams, overlays, overlay feeds, referee audio, and automated highlights to Twitch & YouTube.
                   </p>
-                  <button className="bg-white text-[#1a1a1a] font-mono font-bold uppercase tracking-wider text-xs pl-5 pr-2 py-2 border-[3px] border-[#1a1a1a] rounded-lg shadow-[4px_4px_0px_rgba(0,0,0,0.15)] flex items-center justify-between gap-4 group">
+                  <button 
+                    onClick={() => {
+                      const el = document.getElementById('contact');
+                      if (el) el.scrollIntoView({ behavior: 'smooth' });
+                    }}
+                    className="bg-white text-[#1a1a1a] font-mono font-bold uppercase tracking-wider text-xs pl-5 pr-2 py-2 border-[3px] border-[#1a1a1a] rounded-lg shadow-[4px_4px_0px_rgba(0,0,0,0.15)] flex items-center justify-between gap-4 group cursor-pointer hover:bg-yellow-200 transition-colors"
+                  >
                     <span>Get in touch</span>
                     <span className="bg-[#1a1a1a] text-white w-8 h-8 rounded flex items-center justify-center font-black text-sm group-hover:translate-x-1 transition-transform">→</span>
                   </button>
@@ -1594,7 +1634,22 @@ export const LandingPage = ({ onOpenAuth, user }) => {
                   <p className="text-xs md:text-sm font-mono leading-relaxed text-[#1a1a1a]/70 max-w-lg">
                     We coordinate sponsorship packages: automated local overlays, live stream product slots, and roster discount stamps. Build marketing returns that local match sponsors value.
                   </p>
-                  <button className="bg-[#1a1a1a] text-white font-mono font-bold uppercase tracking-wider text-xs pl-5 pr-2 py-2 border-[3px] border-[#1a1a1a] rounded-lg shadow-[4px_4px_0px_rgba(0,0,0,0.15)] flex items-center justify-between gap-4 group">
+                  <button 
+                    onClick={() => setActiveServiceModal({
+                      title: 'Sponsorships & Brand Integration',
+                      subtitle: 'Corporate Sponsors for Local Turf & Esports',
+                      badge: 'SERVICE 04',
+                      details: [
+                        'Custom broadcast overlays with sponsor branding placement',
+                        'In-arena physical banner placements & digital scoreboard ads',
+                        'Roster discount coupons & sponsored prize pool bonus stakes',
+                        'Impression analytics & demographic report exports'
+                      ],
+                      actionText: 'View Showdown Arena',
+                      actionTarget: '/showdown'
+                    })}
+                    className="bg-[#1a1a1a] text-white font-mono font-bold uppercase tracking-wider text-xs pl-5 pr-2 py-2 border-[3px] border-[#1a1a1a] rounded-lg shadow-[4px_4px_0px_rgba(0,0,0,0.15)] flex items-center justify-between gap-4 group cursor-pointer hover:bg-black transition-colors"
+                  >
                     <span>Discover sponsor specs</span>
                     <span className="bg-[#d1fa50] text-[#1a1a1a] w-8 h-8 rounded flex items-center justify-center font-black text-sm group-hover:translate-x-1 transition-transform">→</span>
                   </button>
@@ -1638,7 +1693,22 @@ export const LandingPage = ({ onOpenAuth, user }) => {
                   <p className="text-xs md:text-sm font-mono leading-relaxed text-[#1a1a1a]/70 max-w-lg">
                     Secure registrations with coordinate check-ins, IP scans, age boundary checks, and system validation checks. Every roster parameter is audited and locked before bracket generation.
                   </p>
-                  <button className="bg-[#1a1a1a] text-white font-mono font-bold uppercase tracking-wider text-xs pl-5 pr-2 py-2 border-[3px] border-[#1a1a1a] rounded-lg shadow-[4px_4px_0px_rgba(0,0,0,0.15)] flex items-center justify-between gap-4 group">
+                  <button 
+                    onClick={() => setActiveServiceModal({
+                      title: 'Anti-Cheat & Roster Integrity Guard',
+                      subtitle: 'Audits & Security Validation',
+                      badge: 'SERVICE 05',
+                      details: [
+                        'Physical venue coordinate check-in verification',
+                        'IP subnet & HWID anti-smurf checks for esports matches',
+                        'Age boundary & player identity document validation',
+                        'Strict roster lockdown 30 minutes before bracket kickoff'
+                      ],
+                      actionText: 'Test Roster Guard',
+                      actionTarget: '/showdown'
+                    })}
+                    className="bg-[#1a1a1a] text-white font-mono font-bold uppercase tracking-wider text-xs pl-5 pr-2 py-2 border-[3px] border-[#1a1a1a] rounded-lg shadow-[4px_4px_0px_rgba(0,0,0,0.15)] flex items-center justify-between gap-4 group cursor-pointer hover:bg-black transition-colors"
+                  >
                     <span>Explore safety check</span>
                     <span className="bg-[#ffb3ba] text-[#1a1a1a] w-8 h-8 rounded flex items-center justify-center font-black text-sm group-hover:translate-x-1 transition-transform">→</span>
                   </button>
@@ -1674,6 +1744,55 @@ export const LandingPage = ({ onOpenAuth, user }) => {
           {dots}
         </div>
       </div>
+
+      {/* Service Details Interactive Modal */}
+      {activeServiceModal && (
+        <div className="fixed inset-0 z-[99999] bg-black/80 backdrop-blur-md flex items-center justify-center p-4" onClick={() => setActiveServiceModal(null)}>
+          <div className="bg-white dark:bg-[#07090d] border-[3px] border-[#1a1a1a] dark:border-white/20 p-6 md:p-8 rounded-3xl max-w-lg w-full shadow-[8px_8px_0px_rgba(26,26,26,1)] dark:shadow-[8px_8px_0px_rgba(255,255,255,0.15)] text-[#1a1a1a] dark:text-white font-mono relative overflow-hidden" onClick={e => e.stopPropagation()}>
+            <button 
+              onClick={() => setActiveServiceModal(null)}
+              className="absolute top-4 right-4 bg-yellow-200 hover:bg-yellow-300 border-2 border-black px-2 py-0.5 text-xs font-black uppercase shadow-[2px_2px_0px_rgba(0,0,0,1)] cursor-pointer"
+            >
+              ✕ CLOSE
+            </button>
+            <div className="space-y-4">
+              <span className="text-[10px] font-black uppercase tracking-widest bg-yellow-200 text-black px-2.5 py-1 border border-black inline-block font-mono">
+                {activeServiceModal.badge}
+              </span>
+              <h3 className="text-2xl font-black uppercase">{activeServiceModal.title}</h3>
+              <p className="text-xs font-bold text-gray-500 uppercase">{activeServiceModal.subtitle}</p>
+
+              <div className="bg-slate-50 dark:bg-white/5 border-2 border-black/10 dark:border-white/10 p-4 rounded-xl space-y-2">
+                {activeServiceModal.details.map((detail, idx) => (
+                  <div key={idx} className="flex items-start gap-2 text-xs font-mono font-semibold">
+                    <span className="text-green-500 font-bold">✓</span>
+                    <span>{detail}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex gap-3 pt-2">
+                <button 
+                  onClick={() => setActiveServiceModal(null)}
+                  className="flex-1 py-3 bg-white border-2 border-black text-black font-black uppercase text-xs rounded-xl hover:bg-gray-100 cursor-pointer"
+                >
+                  Close
+                </button>
+                <button 
+                  onClick={() => {
+                    const target = activeServiceModal.actionTarget;
+                    setActiveServiceModal(null);
+                    if (target) navigate(target);
+                  }}
+                  className="flex-1 py-3 bg-yellow-200 hover:bg-yellow-300 border-2 border-black text-black font-black uppercase text-xs rounded-xl shadow-[2px_2px_0px_rgba(0,0,0,1)] cursor-pointer"
+                >
+                  {activeServiceModal.actionText} →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

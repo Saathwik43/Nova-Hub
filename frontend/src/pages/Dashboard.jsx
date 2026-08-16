@@ -969,7 +969,10 @@ export const Dashboard = ({ apiBaseUrl, user, onRoleToggle }) => {
                             </div>
                           </div>
                           
-                          <button className="bg-red-400 hover:bg-red-500 border-2 border-black px-4 py-1.5 text-[10px] font-black uppercase text-white shadow-[2px_2px_0px_rgba(0,0,0,1)] transition-all">
+                          <button 
+                            onClick={() => setLobbyTournament(t)}
+                            className="bg-red-400 hover:bg-red-500 border-2 border-black px-4 py-1.5 text-[10px] font-black uppercase text-white shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 transition-all cursor-pointer"
+                          >
                             Spectate / Manage
                           </button>
                         </div>
@@ -1124,13 +1127,23 @@ export const Dashboard = ({ apiBaseUrl, user, onRoleToggle }) => {
                       </div>
                     )}
 
-                    {/* Close button */}
-                    <button
-                      onClick={() => setLobbyTournament(null)}
-                      className="w-full bg-[#1a1a1a] dark:bg-white text-white dark:text-[#1a1a1a] font-black uppercase text-xs py-3 rounded-xl border-2 border-[#1a1a1a] dark:border-white shadow-[3px_3px_0px_rgba(0,0,0,0.4)] hover:opacity-80 transition-opacity"
-                    >
-                      Close Lobby
-                    </button>
+                    {/* Action buttons */}
+                    <div className="flex gap-3">
+                      <button
+                        onClick={() => {
+                          window.print();
+                        }}
+                        className="flex-1 bg-yellow-200 hover:bg-yellow-300 text-black font-black uppercase text-xs py-3 rounded-xl border-2 border-black shadow-[3px_3px_0px_rgba(0,0,0,1)] transition-all cursor-pointer"
+                      >
+                        🖨️ Print / Export Ticket Pass
+                      </button>
+                      <button
+                        onClick={() => setLobbyTournament(null)}
+                        className="flex-1 bg-[#1a1a1a] dark:bg-white text-white dark:text-[#1a1a1a] font-black uppercase text-xs py-3 rounded-xl border-2 border-[#1a1a1a] dark:border-white shadow-[3px_3px_0px_rgba(0,0,0,0.4)] hover:opacity-80 transition-opacity cursor-pointer"
+                      >
+                        Close Lobby
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
