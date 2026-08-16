@@ -85,6 +85,27 @@
   animation-play-state: paused;
 }
 
+/* ─── Top Continuous Marquee Ticker ─────────────────────────────── */
+@keyframes marqueeTop {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee-top {
+  animation: marqueeTop 20s linear infinite;
+  will-change: transform;
+}
+
+/* ─── Continuous Spin Stamp Badge ───────────────────────────────── */
+@keyframes spinBadge {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-spin-badge {
+  animation: spinBadge 14s linear infinite;
+}
+
 /* ─── Gradient text utility ──────────────────────────────────────── */
 .gradient-text {
   background: linear-gradient(135deg, #e86c3f 0%, #facc15 100%);

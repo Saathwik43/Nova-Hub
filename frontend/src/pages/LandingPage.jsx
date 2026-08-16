@@ -29,6 +29,65 @@ const ScrollParallaxHeading = ({ children, className, axis = "x", speed = 30, di
   );
 };
 
+/* ─── Johnny's Soda Style Scroll Kinetic Marquee Ticker ───────────── */
+const ScrollKineticMarquee = ({ text, bg = "bg-[#1a1a1a]", textColor = "text-white", direction = -1, speed = 2 }) => {
+  const { scrollY } = useScroll();
+  const transformX = useTransform(scrollY, [0, 6000], [0, direction * 1400 * speed]);
+  const smoothX = useSpring(transformX, { stiffness: 50, damping: 20 });
+
+  return (
+    <div className={`w-full overflow-hidden ${bg} border-y-[3px] border-[#1a1a1a] py-4 select-none font-mono relative z-20 shadow-[0_4px_10px_rgba(0,0,0,0.15)]`}>
+      <motion.div style={{ x: smoothX }} className="flex whitespace-nowrap gap-12 text-xl md:text-3xl font-black uppercase tracking-widest">
+        {[1, 2, 3, 4, 5, 6].map((idx) => (
+          <React.Fragment key={idx}>
+            <span className={textColor}>{text}</span>
+            <span className="text-yellow-400 font-black">✦</span>
+          </React.Fragment>
+        ))}
+      </motion.div>
+    </div>
+  );
+};
+
+/* ─── Continuous Spinning Stamp Badge ───────────────────────────────────── */
+const SpinningStampBadge = ({ text = "BOOK ARENA • HOST NOW • ", className = "-top-6 -right-6" }) => {
+  return (
+    <div className={`absolute z-30 pointer-events-none ${className}`}>
+      <div className="relative w-24 h-24 md:w-28 md:h-28 flex items-center justify-center">
+        <svg className="w-full h-full animate-spin-badge drop-shadow-md" viewBox="0 0 100 100">
+          <path
+            id="badgePath"
+            d="M 50,50 m -36,0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"
+            fill="none"
+          />
+          <text className="text-[9px] font-mono font-black uppercase fill-[#1a1a1a] dark:fill-yellow-400 tracking-widest">
+            <textPath href="#badgePath" startOffset="0%">
+              {text}
+            </textPath>
+          </text>
+        </svg>
+        <div className="absolute inset-0 m-auto w-10 h-10 md:w-11 md:h-11 bg-yellow-400 border-[2.5px] border-[#1a1a1a] rounded-full flex items-center justify-center font-black text-sm text-black shadow-[2px_2px_0px_rgba(0,0,0,1)]">
+          ⚡
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ─── Wavy Curved SVG Section Divider ──────────────────────────────────── */
+const WavySectionDivider = ({ color = "#fcebb6", flip = false }) => (
+  <div className={`w-full overflow-hidden leading-none relative z-20 -mt-1 -mb-1 ${flip ? 'rotate-180' : ''}`}>
+    <svg className="relative block w-full h-12 md:h-20" viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path
+        d="M0,0 C150,90 350,-40 500,40 C650,120 900,10 1200,60 L1200,120 L0,120 Z"
+        fill={color}
+        stroke="#1a1a1a"
+        strokeWidth="3"
+      />
+    </svg>
+  </div>
+);
+
 const HologramCard = () => {
   const cardRef = useRef(null);
   const ringRef1 = useRef(null);
@@ -374,6 +433,7 @@ export const LandingPage = ({ onOpenAuth, user }) => {
             transition={{ type: 'spring', stiffness: 120, delay: 0.2 }}
             className="w-full max-w-md relative group"
           >
+            <SpinningStampBadge text="BOOK ARENA • HOST NOW • " className="-top-8 -right-8" />
             <div className="absolute -inset-1.5 bg-gradient-to-r from-cyan-400 to-purple-600 rounded-3xl blur opacity-30 group-hover:opacity-60 transition duration-500 hidden dark:block" />
             <img 
               src="/esports_sports_group.png" 
@@ -383,6 +443,17 @@ export const LandingPage = ({ onOpenAuth, user }) => {
           </motion.div>
         </div>
       </section>
+
+      {/* Johnny's Soda Style Wavy Divider & Kinetic Scroll Marquee 1 */}
+      <WavySectionDivider color="#1a1a1a" />
+      <ScrollKineticMarquee 
+        text="YOUR ONE STOP GAMING & ESPORTS HUB /// ALL ARENAS ACTIVE ///"
+        bg="bg-yellow-300"
+        textColor="text-black"
+        direction={-1}
+        speed={2.2}
+      />
+      <WavySectionDivider color="#c4e4e3" flip={true} />
 
       {/* ==========================================
           FRAME 2: PORTFOLIO GRID (A glimpse of our work)
@@ -743,6 +814,14 @@ export const LandingPage = ({ onOpenAuth, user }) => {
           </ScrollReveal>
         </div>
 
+        {/* Johnny's Soda Style Scroll Kinetic Marquee 2 (Opposite direction) */}
+        <ScrollKineticMarquee 
+          text="EXOTIC TOURNAMENT MATCHES • REAL-TIME BRACKETS • REWARDS & TROPHIES"
+          bg="bg-[#1a1a1a]"
+          textColor="text-cyan-400"
+          direction={1}
+          speed={2}
+        />
 
         <div className="mb-12 max-w-2xl pt-12 border-t border-[#1a1a1a]/10">
           <span className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.3em] text-[#1a1a1a]/50 mb-3">
@@ -1424,6 +1503,17 @@ export const LandingPage = ({ onOpenAuth, user }) => {
           </div>
         </div>
       </section>
+
+      {/* Johnny's Soda Style Wavy Divider & Kinetic Scroll Marquee 3 */}
+      <WavySectionDivider color="#fcebb6" />
+      <ScrollKineticMarquee 
+        text="JOIN FREE • BOOK LOCAL ARENA TURF SLOTS • NO PRESSURE /// READY TO PLAY ///"
+        bg="bg-[#fcebb6]"
+        textColor="text-black"
+        direction={-1}
+        speed={2.4}
+      />
+      <WavySectionDivider color="#c4e4e3" flip={true} />
 
       {/* ==========================================
           FRAME: OUR SERVICES

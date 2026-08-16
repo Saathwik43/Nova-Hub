@@ -6,7 +6,29 @@ const Navbar = ({ user, handleLogout, handleRoleToggle, setIsAuthOpen }) => {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50 bg-[#c4e4e3] dark:bg-[#07090d] border-b-[3px] border-[#1a1a1a] dark:border-white/10 py-4 px-6 md:px-12 flex justify-between items-center shadow-sm transition-colors duration-300">
+    <>
+      {/* Top Infinite Status Ticker Bar */}
+      <div className="fixed top-0 left-0 w-full z-[51] bg-[#1a1a1a] text-white overflow-hidden py-1 border-b border-white/10 select-none font-mono">
+        <div className="flex whitespace-nowrap animate-marquee-top text-[10px] font-black uppercase tracking-widest gap-8">
+          <span className="flex items-center gap-2 text-yellow-400">⚡ LIVE TOURNAMENTS REGISTERING NOW</span>
+          <span className="opacity-50">•</span>
+          <span className="flex items-center gap-2 text-cyan-300">🏆 ₹100,000 PRIZE POOL ACTIVE</span>
+          <span className="opacity-50">•</span>
+          <span className="flex items-center gap-2 text-green-300">📍 ARENAS IN BANGALORE, MUMBAI, DELHI, GUNTUR &amp; HYDERABAD</span>
+          <span className="opacity-50">•</span>
+          <span className="flex items-center gap-2 text-pink-300">🎮 ZERO LATENCY MATCHMAKING</span>
+          <span className="opacity-50">•</span>
+          <span className="flex items-center gap-2 text-yellow-400">⚡ LIVE TOURNAMENTS REGISTERING NOW</span>
+          <span className="opacity-50">•</span>
+          <span className="flex items-center gap-2 text-cyan-300">🏆 ₹100,000 PRIZE POOL ACTIVE</span>
+          <span className="opacity-50">•</span>
+          <span className="flex items-center gap-2 text-green-300">📍 ARENAS IN BANGALORE, MUMBAI, DELHI, GUNTUR &amp; HYDERABAD</span>
+          <span className="opacity-50">•</span>
+          <span className="flex items-center gap-2 text-pink-300">🎮 ZERO LATENCY MATCHMAKING</span>
+        </div>
+      </div>
+
+      <header className="fixed top-[26px] left-0 w-full z-50 bg-[#c4e4e3] dark:bg-[#07090d] border-b-[3px] border-[#1a1a1a] dark:border-white/10 py-3.5 px-6 md:px-12 flex justify-between items-center shadow-sm transition-colors duration-300">
       <a
         href="/"
         className="flex items-center group interactive-target"
@@ -192,6 +214,7 @@ const Navbar = ({ user, handleLogout, handleRoleToggle, setIsAuthOpen }) => {
         </div>
       )}
     </header>
+  </>
   );
 };
 

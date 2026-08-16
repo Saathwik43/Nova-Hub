@@ -45,53 +45,61 @@ const ROUTE_MAP = {
   f11: "codm"
 };
 
-const FeatureCard = ({ card, navigate }) => (
-  <div className="relative flex-shrink-0 w-64 rounded-2xl overflow-hidden group cursor-pointer border border-[#1a1a1a] dark:border-white/10 hover:-translate-y-2 hover:shadow-2xl transition-all duration-300" style={{ minHeight: 360 }}>
-    {/* Card background image with fallback gradient */}
-    <div 
-      className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-[1.03]" 
-      style={{ 
-        backgroundImage: card.image ? `url(${card.image})` : card.gradient,
-        backgroundPosition: 'center'
-      }} 
-    />
-    
-    {/* Dark gradient overlay to ensure text readability and branding */}
-    <div className="absolute inset-0 bg-gradient-to-t from-[#0e0f19] via-[#0e0f19]/70 to-black/35 z-0 transition-opacity duration-300 group-hover:opacity-90" />
+const FeatureCard = ({ card, navigate }) => {
+  const [liked, setLiked] = useState(false);
 
-    {/* Content overlay */}
-    <div className="relative z-10 flex flex-col justify-between h-full min-h-[360px] p-5">
-      <div className="flex items-center justify-between">
-        <span className="text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full border border-white/20 bg-black/40" style={{ color: card.accent }}>
-          {card.badge}
-        </span>
-        <button className="w-7 h-7 flex items-center justify-center rounded-full bg-white/10 hover:bg-white/20 transition-colors">
-          <Heart className="w-3.5 h-3.5 text-white/60" strokeWidth={2} />
-        </button>
-      </div>
+  return (
+    <div className="relative flex-shrink-0 w-64 rounded-2xl overflow-hidden group cursor-pointer border-[3px] border-[#1a1a1a] dark:border-white/20 shadow-[6px_6px_0px_#1a1a1a] dark:shadow-[6px_6px_0px_rgba(255,255,255,0.15)] hover:-translate-y-2 hover:scale-[1.02] hover:shadow-[8px_8px_0px_#1a1a1a] transition-all duration-300" style={{ minHeight: 360 }}>
+      {/* Card background image with fallback gradient */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-[1.05]" 
+        style={{ 
+          backgroundImage: card.image ? `url(${card.image})` : card.gradient,
+          backgroundPosition: 'center'
+        }} 
+      />
+      
+      {/* Dark gradient overlay to ensure text readability and branding */}
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0e0f19] via-[#0e0f19]/75 to-black/35 z-0 transition-opacity duration-300 group-hover:opacity-90" />
 
-      <div className="flex-1 flex flex-col justify-end pt-12">
-        <span className="text-[8px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-white/10 w-max mb-2" style={{ color: card.accent }}>
-          {card.sport}
-        </span>
-        <h3 className="text-white font-black text-sm leading-snug mb-1 line-clamp-2 font-display">{card.title}</h3>
-        <p className="text-white/60 text-[10px] leading-relaxed mb-2 font-mono">{card.subtitle}</p>
-        <p className="text-[10px] font-black font-mono" style={{ color: card.accent }}>{card.meta}</p>
-      </div>
+      {/* Content overlay */}
+      <div className="relative z-10 flex flex-col justify-between h-full min-h-[360px] p-5">
+        <div className="flex items-center justify-between">
+          <span className="text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full border-2 border-black/40 bg-black/70 text-white" style={{ borderColor: card.accent }}>
+            {card.badge}
+          </span>
+          <button 
+            onClick={(e) => { e.stopPropagation(); setLiked(!liked); }}
+            className={`w-7 h-7 flex items-center justify-center rounded-full border border-white/20 transition-all cursor-pointer ${liked ? 'bg-red-500 text-white' : 'bg-black/50 text-white/60 hover:bg-black'}`}
+            title="Bookmark Tournament"
+          >
+            <Heart className={`w-3.5 h-3.5 ${liked ? 'fill-current text-white' : ''}`} strokeWidth={2} />
+          </button>
+        </div>
 
-      <div className="flex items-center justify-between border-t border-white/10 mt-3 pt-3">
-        <span className="text-[9px] font-bold text-white/40 font-mono">{card.spots}</span>
-        <button 
-          onClick={() => navigate(`/tournament/${ROUTE_MAP[card.id] || card.id}`)}
-          className="text-[9px] font-black uppercase tracking-wider px-3 py-1.5 rounded-lg hover:scale-105 transition-all relative" 
-          style={{ background: card.accent, color:"#090d16" }}
-        >
-          {card.cta}
-        </button>
+        <div className="flex-1 flex flex-col justify-end pt-12">
+          <span className="text-[8px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-white/10 w-max mb-2 border border-white/10" style={{ color: card.accent }}>
+            {card.sport}
+          </span>
+          <h3 className="text-white font-black text-sm leading-snug mb-1 line-clamp-2 font-display">{card.title}</h3>
+          <p className="text-white/70 text-[10px] leading-relaxed mb-2 font-mono">{card.subtitle}</p>
+          <p className="text-[10px] font-black font-mono" style={{ color: card.accent }}>{card.meta}</p>
+        </div>
+
+        <div className="flex items-center justify-between border-t border-white/10 mt-3 pt-3">
+          <span className="text-[9px] font-bold text-white/60 font-mono">{card.spots}</span>
+          <button 
+            onClick={() => navigate(`/tournament/${ROUTE_MAP[card.id] || card.id}`)}
+            className="text-[9px] font-black uppercase tracking-wider px-3 py-1.5 rounded-lg border-2 border-black shadow-[2px_2px_0px_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 transition-all relative cursor-pointer" 
+            style={{ background: card.accent, color:"#090d16" }}
+          >
+            {card.cta}
+          </button>
+        </div>
       </div>
     </div>
-  </div>
-);
+  );
+};
 
 export const FeaturedCarousel = () => {
   const trackRef = useRef(null);
