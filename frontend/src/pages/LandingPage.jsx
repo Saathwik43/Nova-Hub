@@ -74,19 +74,42 @@ const SpinningStampBadge = ({ text = "BOOK ARENA • HOST NOW • ", className =
   );
 };
 
-/* ─── Wavy Curved SVG Section Divider ──────────────────────────────────── */
-const WavySectionDivider = ({ color = "#fcebb6", flip = false }) => (
-  <div className={`w-full overflow-hidden leading-none relative z-20 -mt-1 -mb-1 ${flip ? 'rotate-180' : ''}`}>
-    <svg className="relative block w-full h-12 md:h-20" viewBox="0 0 1200 120" preserveAspectRatio="none">
-      <path
-        d="M0,0 C150,90 350,-40 500,40 C650,120 900,10 1200,60 L1200,120 L0,120 Z"
-        fill={color}
-        stroke="#1a1a1a"
-        strokeWidth="3"
-      />
-    </svg>
-  </div>
-);
+/* ─── Johnny's Soda Style Sticky Floating 3D Parallax Trophy Asset ─────── */
+const StickyFloatingScrollAsset = () => {
+  const { scrollYProgress } = useScroll();
+  
+  // Transform vertical translation, rotation angle, scale, and opacity across page scroll depth
+  const yPos = useTransform(scrollYProgress, [0, 0.25, 0.5, 0.75, 1], [0, 450, 950, 1500, 2000]);
+  const rotateDeg = useTransform(scrollYProgress, [0, 0.3, 0.6, 1], [0, 25, -30, 360]);
+  const scaleValue = useTransform(scrollYProgress, [0, 0.2, 0.5, 0.8, 1], [1, 1.25, 0.9, 1.15, 0.85]);
+  const opacityVal = useTransform(scrollYProgress, [0, 0.03, 0.92, 0.99], [0.95, 1, 1, 0.2]);
+
+  const smoothY = useSpring(yPos, { stiffness: 40, damping: 18 });
+  const smoothRotate = useSpring(rotateDeg, { stiffness: 35, damping: 15 });
+  const smoothScale = useSpring(scaleValue, { stiffness: 45, damping: 20 });
+
+  return (
+    <motion.div
+      style={{
+        y: smoothY,
+        rotate: smoothRotate,
+        scale: smoothScale,
+        opacity: opacityVal
+      }}
+      className="fixed right-6 md:right-16 top-1/4 z-30 pointer-events-none hidden lg:block"
+    >
+      <div className="relative group">
+        <div className="absolute -inset-3 bg-gradient-to-r from-yellow-400 via-pink-500 to-cyan-400 rounded-full blur-xl opacity-50 animate-pulse" />
+        <div className="relative bg-[#0f1117] border-[3.5px] border-[#1a1a1a] dark:border-cyan-400 p-4 rounded-3xl shadow-[10px_10px_0px_#1a1a1a] dark:shadow-[10px_10px_0px_rgba(0,240,255,0.4)] flex flex-col items-center justify-center gap-1 backdrop-blur-md">
+          <span className="text-4xl md:text-5xl filter drop-shadow-[0_4px_8px_rgba(0,0,0,0.6)]">🏆</span>
+          <span className="text-[8px] font-mono font-black uppercase tracking-widest text-yellow-300 bg-black/80 px-2.5 py-0.5 rounded-full border border-yellow-400/50">
+            NOVA CHAMPION
+          </span>
+        </div>
+      </div>
+    </motion.div>
+  );
+};
 
 const HologramCard = () => {
   const cardRef = useRef(null);
@@ -355,6 +378,9 @@ export const LandingPage = ({ onOpenAuth, user }) => {
 
   return (
     <div className="relative min-h-screen bg-[#c4e4e3] text-[#1a1a1a] select-none font-mono overflow-x-hidden">
+      {/* Sticky Floating 3D Parallax Trophy Asset (Johnny's Soda Signature Floating Cup Effect) */}
+      <StickyFloatingScrollAsset />
+
       {/* Carbon Backdrop Grid */}
       <div className="absolute inset-0 carbon-grid opacity-20 pointer-events-none" />
 

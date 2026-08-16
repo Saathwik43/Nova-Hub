@@ -4,6 +4,25 @@ import { LogOut, Menu, X, User } from 'lucide-react';
 
 const Navbar = ({ user, handleLogout, handleRoleToggle, setIsAuthOpen }) => {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const navigate = useNavigate();
+
+  const handleHelpDesk = (e) => {
+    e.preventDefault();
+    setIsMobileOpen(false);
+    if (window.location.pathname === '/') {
+      const el = document.getElementById('contact');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+    }
+    navigate('/');
+    setTimeout(() => {
+      const el = document.getElementById('contact');
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+      else window.location.href = '/#contact';
+    }, 150);
+  };
 
   return (
     <>
@@ -70,7 +89,7 @@ const Navbar = ({ user, handleLogout, handleRoleToggle, setIsAuthOpen }) => {
 
         <a
           href="/#contact"
-          onClick={e => { e.preventDefault(); const el = document.getElementById('contact'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }}
+          onClick={handleHelpDesk}
           className="hover:underline decoration-yellow-400 decoration-2 interactive-target cursor-pointer"
         >
           Help Desk
@@ -178,12 +197,7 @@ const Navbar = ({ user, handleLogout, handleRoleToggle, setIsAuthOpen }) => {
           </Link>
           <a
             href="/#contact"
-            onClick={e => {
-              e.preventDefault();
-              setIsMobileOpen(false);
-              const el = document.getElementById('contact');
-              if (el) el.scrollIntoView({ behavior: 'smooth' });
-            }}
+            onClick={handleHelpDesk}
             className="hover:underline decoration-yellow-400 decoration-2 py-2 interactive-target cursor-pointer block"
           >
             Help Desk
