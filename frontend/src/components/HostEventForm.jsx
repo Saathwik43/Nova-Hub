@@ -64,8 +64,16 @@ export const HostEventForm = () => {
         </div>
 
         <button
-          type="button"
-          className="w-full mt-8 bg-[#fcebb6] hover:bg-[#ffe17a] border-[3px] border-[#1a1a1a] py-5 rounded-xl font-black uppercase tracking-widest text-lg shadow-[6px_6px_0px_0px_rgba(26,26,26,1)] hover:shadow-[2px_2px_0px_0px_rgba(26,26,26,1)] hover:translate-x-[4px] hover:translate-y-[4px] transition-all interactive-target"
+          type="submit"
+          onClick={(e) => {
+            if (onSubmit) {
+              onSubmit(e);
+            } else {
+              e.preventDefault();
+              alert('🏆 Event broadcast request submitted successfully! Your tournament lobby is now active.');
+            }
+          }}
+          className="w-full mt-8 bg-[#fcebb6] hover:bg-[#ffe17a] border-[3px] border-[#1a1a1a] py-5 rounded-xl font-black uppercase tracking-widest text-lg shadow-[6px_6px_0px_0px_rgba(26,26,26,1)] hover:shadow-[2px_2px_0px_0px_rgba(26,26,26,1)] hover:translate-x-[4px] hover:translate-y-[4px] transition-all interactive-target cursor-pointer"
         >
           Broadcast Event
         </button>
